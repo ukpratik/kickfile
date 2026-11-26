@@ -1,31 +1,45 @@
-<p><b>kickFile moves files between your phone and your laptop over your own Wi-Fi or your phone's hotspot.</b> Full quality, encrypted, with no cable, no account, no internet and no ads.</p>
+kickFile sends photos, videos, documents and whole folders between your Android phone and your laptop over your own Wi-Fi or your phone's hotspot. Full quality, encrypted, with no cable, no cloud upload, no account and no internet needed.
 
-<p>Open kickFile on both devices and they find each other by themselves. Tap a device, pick what to send, done. On a computer, drag files onto your phone.</p>
+Open kickFile on both devices and they find each other. Tap a device, pick what to send, done. On a computer, just drag files onto your phone.
 
-<p><b>Works with</b></p>
-<ul>
-<li>Android phones and tablets (Android 8.0+)</li>
-<li>Mac (macOS 12+), Windows 10/11 and Linux PCs, with the free kickFile desktop app</li>
-</ul>
+WORKS WITH
+• Android phones and tablets (Android 8.0 or later)
+• Mac (macOS 12+), Windows 10/11 and Linux, with the kickFile desktop app from ukpratik.github.io/kickfile
+• Phone to laptop, laptop to phone, phone to phone and laptop to laptop
 
-<p><b>Features</b></p>
-<ul>
-<li>Send files, photos, videos, whole folders and text, in both directions</li>
-<li>Any size and type, at full quality: nothing is compressed</li>
-<li>Share to kickFile from any app</li>
-<li>Photos and videos go to your gallery, other files to Downloads/kickFile</li>
-<li>Resumes by itself if the connection drops</li>
-<li>Trust a device once and it can send to you without asking</li>
-<li>Works on a hotspot with no internet, and never uses mobile data</li>
-<li>Connect with a QR code or a short code when automatic discovery is blocked</li>
-<li>Light and dark theme</li>
-</ul>
+GOOD FOR
+• Moving a long video from your phone to your laptop without shrinking it in a chat app
+• Getting photos onto a Mac, where there's no built-in way to receive from Android
+• Sending a PDF or a folder from your PC to your phone in seconds
+• Sharing files with no Wi-Fi router at all: turn on your phone's hotspot and send
+• Large files: any size and type, sent exactly as they are
 
-<p><b>Private by design</b></p>
-<ul>
-<li>Files go straight from one device to the other on your local network, encrypted with TLS</li>
-<li>The first time, both screens show the same 6-digit code so you know you're connected to the right device</li>
-<li>No servers, no account, no analytics, no tracking</li>
-</ul>
+FEATURES
+• Send files, photos, videos, whole folders and text, in both directions
+• Nothing is compressed: what arrives is the original file, checked after transfer
+• Resumes by itself if the connection drops, instead of starting over
+• Share to kickFile from your gallery, file manager or any other app
+• Photos and videos land in your gallery, other files in Downloads/kickFile
+• Keeps sending with the screen off
+• Trust a device once and it can send to you without asking
+• Connect with a QR code or a short code when your network blocks automatic discovery
+• Never uses mobile data
+• Light and dark theme
 
-<p>The camera is used only to scan kickFile QR codes. kickFile is free and open source (GPL-3.0-or-later).</p>
+PRIVATE AND ENCRYPTED
+• Files go straight from one device to the other on your local network, encrypted with TLS. Nothing passes through a server.
+• The first time two devices meet, both screens show the same 6-digit code. If the codes match, you're connected to the right device and nobody is in between.
+• No account, no sign-up, no analytics, no tracking, no ads.
+
+HOW TO START
+1. Install kickFile on your phone and on your computer (ukpratik.github.io/kickfile picks the right download).
+2. Put both on the same Wi-Fi, or connect the computer to your phone's hotspot.
+3. Open kickFile on both, check the 6-digit code once, and send.
+
+PERMISSIONS
+• Wi-Fi and local network: to find your other devices and send files to them
+• Notifications: to show incoming files and progress
+• Storage and photos (older Android versions): to save what you receive
+• Camera: only when you scan a kickFile QR code
+
+kickFile is open source under GPL-3.0-or-later. Source code, help and bug reports: github.com/ukpratik/kickfile
