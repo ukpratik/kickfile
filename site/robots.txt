@@ -1,0 +1,5 @@
+# Crawlers only read robots.txt at the domain root (ukpratik.github.io/robots.txt);
+# this copy documents the intent and points at the sitemap.
+User-agent: *
+Allow: /
+Sitemap: https://ukpratik.github.io/kickfile/sitemap.xml

@@ -6,8 +6,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kickFile · Move files between your phone and laptop</title>
   <meta name="description" content="Free, open-source app to send files between Android, Mac, Windows and Linux over your Wi-Fi or a hotspot. Encrypted, no account, no internet.">
+  <link rel="canonical" href="https://ukpratik.github.io/kickfile/">
+  <meta name="theme-color" content="#6741D9">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kickFile">
+  <meta property="og:title" content="kickFile: send files between your phone and laptop over Wi-Fi">
+  <meta property="og:description" content="Move photos, videos and files between Android, Mac, Windows and Linux over Wi-Fi or your phone's hotspot. Encrypted, full quality, no cable, no account.">
+  <meta property="og:url" content="https://ukpratik.github.io/kickfile/">
+  <meta property="og:image" content="https://ukpratik.github.io/kickfile/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="kickFile on an Android phone and a Mac: phone to laptop file sharing over Wi-Fi">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kickFile: send files between your phone and laptop over Wi-Fi">
+  <meta name="twitter:description" content="Android, Mac, Windows, Linux. Encrypted, full quality, no cable, no account, open source.">
+  <meta name="twitter:image" content="https://ukpratik.github.io/kickfile/og.png">
+  <meta name="twitter:image:alt" content="kickFile on an Android phone and a Mac: phone to laptop file sharing over Wi-Fi">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "kickFile",
+    "description": "Send photos, videos, folders and files between Android phones and Mac, Windows and Linux computers over Wi-Fi or a phone hotspot. Encrypted, no account, no internet.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android, macOS, Windows, Linux",
+    "url": "https://ukpratik.github.io/kickfile/",
+    "downloadUrl": [
+      "https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile",
+      "https://github.com/ukpratik/kickfile/releases/latest"
+    ],
+    "softwareVersion": "1.0.2",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "image": "https://ukpratik.github.io/kickfile/og.png",
+    "screenshot": "https://ukpratik.github.io/kickfile/screenshot-mac.png",
+    "publisher": { "@type": "Organization", "name": "UK Group", "url": "https://ukpratik.github.io/awesomeaiapplications/" },
+    "codeRepository": "https://github.com/ukpratik/kickfile"
+  }
+  </script>
 </head>
 <body>
 <main>
@@ -19,9 +62,11 @@
     <div class="primary" id="primary">
       <a class="btn" href="https://github.com/ukpratik/kickfile/releases/latest">Download kickFile</a>
       <a class="btn tonal" href="#all">All platforms</a>
-      <p class="note">Install it on both devices you want to share files between.</p>
+      <p class="note">Install it on both devices you want to share files between.<span id="apk-alt" hidden> No Google Play? <a href="https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-android.apk">Download the APK</a> instead.</span></p>
     </div>
   </div>
+
+  <p class="hero"><img class="shot" src="screenshot-mac.png" width="840" height="1280" alt="kickFile on a Mac after receiving a 25.2 MB video from an Android phone in 10 seconds, at full quality"></p>
 
   <h2 id="all">Get it for your device</h2>
   <div class="grid">
@@ -29,10 +74,11 @@
       <h3>Android phone</h3>
       <p>Android 8.0 or later</p>
       <ul>
+        <li><a class="badge" href="https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&amp;utm_source=website&amp;utm_medium=badge"><img src="badges/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></li>
         <li><a href="https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-android.apk">APK file</a> (GitHub)</li>
-        <li>F-Droid <span class="soon">Coming soon</span></li>
+        <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ukpratik/kickfile">Add to Obtainium</a></li>
+        <li>F-Droid <span class="soon">In review</span></li>
         <li>IzzyOnDroid <span class="soon">Coming soon</span></li>
-        <li>Google Play <span class="soon">Coming soon</span></li>
       </ul>
     </div>
     <div class="card">
@@ -83,21 +129,25 @@
   <p>Run the installer (or unzip the zip anywhere and run <code>kickfile.exe</code>). If SmartScreen warns about an unknown app, choose <strong>More info › Run anyway</strong>. Allow kickFile through the firewall on <strong>private</strong> networks.</p>
 
   <footer>
-    <a href="privacy/">Privacy</a> · <a href="https://github.com/ukpratik/kickfile">Source code</a> · <a href="https://github.com/ukpratik/kickfile/issues">Report a problem</a> · GPL-3.0-or-later
+    <a href="privacy/">Privacy</a> · <a href="https://github.com/ukpratik/kickfile">Source code</a> · <a href="https://github.com/ukpratik/kickfile/issues">Report a problem</a> · <a href="https://ukpratik.github.io/awesomeaiapplications/">More apps from UK Group</a> · GPL-3.0-or-later
   </footer>
 </main>
 <script>
-  // Point the main button at this visitor's platform; the full list stays below.
+  // Point the main button at this visitor's platform (Google Play on Android, APK as a fallback); the full list stays below.
   (function () {
     var ua = navigator.userAgent, base = 'https://github.com/ukpratik/kickfile/releases/latest/download/';
-    var pick = /Android/i.test(ua) ? ['kickFile-android.apk', 'Download for Android']
+    var play = 'https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&utm_source=website&utm_medium=cta';
+    var pick = /Android/i.test(ua) ? [play, 'Get it on Google Play']
       : /iPhone|iPad|iPod/i.test(ua) ? null
       : /Mac/i.test(ua) ? ['kickFile-macos.dmg', 'Download for Mac']
       : /Win/i.test(ua) ? ['kickFile-windows-x64-setup.exe', 'Download for Windows']
       : /Linux|X11/i.test(ua) ? ['kickFile-linux-x64.tar.gz', 'Download for Linux']
       : null;
     var btn = document.querySelector('#primary .btn');
-    if (pick) { btn.href = base + pick[0]; btn.textContent = pick[1]; }
+    if (pick) {
+      btn.href = pick[0] === play ? play : base + pick[0]; btn.textContent = pick[1];
+      if (pick[0] === play) document.getElementById('apk-alt').hidden = false;
+    }
     else if (/iPhone|iPad|iPod/i.test(ua)) {
       btn.removeAttribute('href'); btn.textContent = 'iPhone app coming later';
       document.querySelector('#primary .note').textContent = 'Open this page on your Android phone or computer to download kickFile.';

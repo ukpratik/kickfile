@@ -26,6 +26,9 @@ h2 { font-size: 1.15rem; margin: 36px 0 10px; }
 .grid li { margin: 4px 0; }
 .soon { font-size: .78rem; color: var(--muted); background: var(--soft); border-radius: 6px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
 .shot { width: 100%; height: auto; border-radius: 12px; }
+.hero { text-align: center; margin: 0 0 8px; }
+.hero .shot { max-width: 360px; border: 1px solid var(--line); }
+.badge img { display: block; height: 64px; width: auto; margin: -8px 0 -4px -10px; }
 ol, ul { padding-left: 1.2em; }
 li { margin: 6px 0; }
 code { font-size: .9em; background: var(--soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }

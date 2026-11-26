@@ -12,6 +12,10 @@ Full quality, encrypted, no cable, no account, no internet. Free and open source
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Android%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-555">
 </p>
 
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&utm_source=github&utm_medium=badge"><img alt="Get it on Google Play" src="site/badges/google-play.png" height="80"></a>
+</p>
+
 <p align="center"><img src="docs/media/demo.gif" width="720" alt="Sending a video from an Android phone to a Mac with kickFile"></p>
 
 <p align="center"><a href="https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-how-to.mp4">▶ Watch the 3-minute how-to video</a> (Mac, Windows and Android)</p>
@@ -29,7 +33,7 @@ Getting a video off your phone and onto your laptop shouldn't need a cable, a cl
 
 | Platform | Get it | Needs |
 |---|---|---|
-| **Android** | [APK](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-android.apk) · F-Droid *(in review)* · IzzyOnDroid, Google Play *(coming soon)* | Android 8.0+ |
+| **Android** | [Google Play](https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&utm_source=github&utm_medium=badge) · [APK](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-android.apk) · [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ukpratik/kickfile) · F-Droid *(in review)* · IzzyOnDroid *(coming soon)* | Android 8.0+ |
 | **macOS** | [DMG](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-macos.dmg) · Homebrew: `brew install --cask ukpratik/tap/kickfile` | macOS 12+, Apple silicon or Intel |
 | **Windows** | [Installer](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64-setup.exe) · [Zip](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64.zip) · Scoop: `scoop bucket add ukpratik https://github.com/ukpratik/scoop-bucket` then `scoop install ukpratik/kickfile` · winget, Microsoft Store *(coming soon)* | Windows 10/11, 64-bit |
 | **Linux** | [tar.gz](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-linux-x64.tar.gz) · Flathub *(coming soon)* | x64, GTK 3 |
@@ -43,7 +47,7 @@ Or open **[ukpratik.github.io/kickfile](https://ukpratik.github.io/kickfile)** o
 - **macOS:** kickFile isn't notarised by Apple yet. Open it once, then go to **System Settings › Privacy & Security** and click **Open Anyway**. When asked, allow it to find devices on your local network.
 - **Windows:** run the installer (or unzip anywhere and run `kickfile.exe`). If SmartScreen warns about an unknown app, choose **More info › Run anyway**. Allow it through the firewall on **private** networks.
 - **Linux:** extract and run `kickFile/kickfile`. A system tray needs an AppIndicator extension on GNOME.
-- **Android APK:** allow your browser or file manager to install unknown apps when asked. Check the APK's signing certificate against [docs/RELEASING.md](docs/RELEASING.md#certificate-fingerprints) if you like.
+- **Android:** Google Play is the easiest route and keeps kickFile updated. If you use the **APK** instead, allow your browser or file manager to install unknown apps when asked. Check the APK's signing certificate against [docs/RELEASING.md](docs/RELEASING.md#certificate-fingerprints) if you like.
 </details>
 
 ## How to use
