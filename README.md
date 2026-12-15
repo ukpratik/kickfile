@@ -35,7 +35,7 @@ Getting a video off your phone and onto your laptop shouldn't need a cable, a cl
 |---|---|---|
 | **Android** | [Google Play](https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&utm_source=github&utm_medium=badge) · [APK](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-android.apk) · [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ukpratik/kickfile) · F-Droid *(in review)* · IzzyOnDroid *(coming soon)* | Android 8.0+ |
 | **macOS** | [DMG](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-macos.dmg) · Homebrew: `brew install --cask ukpratik/tap/kickfile` | macOS 12+, Apple silicon or Intel |
-| **Windows** | [Installer](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64-setup.exe) · [Zip](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64.zip) · Scoop: `scoop bucket add ukpratik https://github.com/ukpratik/scoop-bucket` then `scoop install ukpratik/kickfile` · winget, Microsoft Store *(coming soon)* | Windows 10/11, 64-bit |
+| **Windows** | [Installer](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64-setup.exe) · [Zip](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-windows-x64.zip) · Scoop: `scoop bucket add ukpratik https://github.com/ukpratik/scoop-bucket` then `scoop install ukpratik/kickfile` · winget: `winget install ukpratik.kickFile` · Microsoft Store *(coming soon)* | Windows 10/11, 64-bit |
 | **Linux** | [tar.gz](https://github.com/ukpratik/kickfile/releases/latest/download/kickFile-linux-x64.tar.gz) · Flathub *(coming soon)* | x64, GTK 3 |
 | **iPhone & iPad** | *Coming later* | |
 
