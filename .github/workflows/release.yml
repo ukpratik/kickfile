@@ -2,6 +2,9 @@
 # On a vX.Y.Z tag: builds the desktop apps and attaches them to a draft GitHub release.
 # Android APKs are signed with the release key, which never leaves the maintainer's machine:
 # build and upload them by hand (docs/RELEASING.md). Publish the draft when everything is attached.
+# The Google Play bundle is built by hand too, and is the only build with -PkickfilePlay=true
+# (flutter build appbundle --release --android-project-arg=kickfilePlay=true), which adds
+# Play's in-app review. The GitHub APKs must be built without it (no Google Play code).
 name: Release
 
 on:

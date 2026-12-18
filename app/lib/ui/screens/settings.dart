@@ -201,6 +201,17 @@ class SettingsScreen extends StatelessWidget {
                     subtitle: Text('Version $kAppVersion · protocol v$kProtocolVersion'),
                     onTap: () => showLicensePage(context: context, applicationName: 'kickFile', applicationVersion: kAppVersion),
                   ),
+                  // Google Play build only: the GitHub and F-Droid builds report "not available".
+                  FutureBuilder<bool>(
+                    future: s.review.review.isAvailable(),
+                    builder: (context, snap) => snap.data != true
+                        ? const SizedBox.shrink()
+                        : ListTile(
+                            leading: const Icon(LucideIcons.star),
+                            title: const Text('Rate on Google Play'),
+                            onTap: s.review.rateManually,
+                          ),
+                  ),
                   ListTile(
                     leading: const Icon(LucideIcons.codeXml),
                     title: const Text('Source code and website'),

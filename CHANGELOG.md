@@ -2,6 +2,11 @@
 
 All notable changes to kickFile. Versions follow [SemVer](https://semver.org); the Android `versionCode` is `MAJOR×10000 + MINOR×100 + PATCH`.
 
+## 1.0.3 (2026-12-18)
+
+- "Get kickFile on your other device": a QR code and a link to the download page, from the home screen when no devices are found, from Connection help, and from the desktop menu. The page sends phones to Google Play and computers to the right download.
+- Google Play version only: after a successful transfer, Google Play may ask you to rate kickFile (at most once a day, at most 5 times, never after you tap Settings › Rate on Google Play). The GitHub and F-Droid versions contain no Google Play code and never ask.
+
 ## 1.0.2 (2026-11-18)
 
 Android security hardening, ahead of Google Play.

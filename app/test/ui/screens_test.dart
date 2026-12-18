@@ -11,6 +11,7 @@ import 'package:kickfile/transfer/node.dart';
 import 'package:kickfile/transfer/receiver.dart';
 import 'package:kickfile/ui/controller.dart';
 import 'package:kickfile/ui/scope.dart';
+import 'package:kickfile/ui/screens/get_app_sheet.dart';
 import 'package:kickfile/ui/screens/home.dart';
 import 'package:kickfile/ui/screens/incoming_prompt.dart';
 import 'package:kickfile/ui/theme/theme.dart';
@@ -74,6 +75,20 @@ void main() {
     expect(find.text('Add a device'), findsOneWidget);
     expect(find.text("Don't see your device?"), findsOneWidget);
     if (isDesktop) expect(find.text('Show QR'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('no devices found: "Get kickFile on the other device" opens the QR sheet', (t) async {
+    t.view.physicalSize = const Size(420, 1400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(wrap(const HomeScreen()));
+    await t.pump();
+    await t.tap(find.text('Get kickFile on the other device'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byType(GetAppSheet), findsOneWidget);
+    expect(find.text('Scan with your other phone or computer to download kickFile.'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 

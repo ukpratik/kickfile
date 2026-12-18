@@ -8,6 +8,7 @@ import '../../net/netinfo.dart';
 import '../scope.dart';
 import '../theme/tokens.dart';
 import '../widgets/common.dart';
+import 'get_app_sheet.dart';
 import 'qr_screen.dart';
 
 /// "Don't see your device?" (US-011, D-06 / M-09). No jargon anywhere.
@@ -145,6 +146,12 @@ class _ConnectionHelpScreenState extends State<ConnectionHelpScreen> {
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QrScreen())),
             icon: const Icon(LucideIcons.qrCode, size: 18),
             label: const Text('Connect with a QR code'),
+          ),
+          const SizedBox(height: KfSpace.s2),
+          OutlinedButton.icon(
+            onPressed: () => showGetAppSheet(context),
+            icon: const Icon(LucideIcons.download, size: 18),
+            label: const Text('Get kickFile on another device'),
           ),
           const SectionLabel('No Wi-Fi? Use your phone’s hotspot'),
           const _HotspotGuide(),

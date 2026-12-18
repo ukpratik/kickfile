@@ -79,6 +79,15 @@ Check an APK with `apksigner verify --print-certs kickFile-android.apk`.
    flutter build appbundle --release --android-project-arg=kickfilePlay=true
    ```
    Upload `build/app/outputs/bundle/release/app-release.aab` in Play Console (Internal testing first, then Production). The R8 mapping travels inside the bundle.
+
+   `kickfilePlay=true` is what makes this the **Play build**: besides the upload key, it compiles `android/app/src/play/` (Google's in-app review, `com.google.android.play:review-ktx`, applied from `src/play/dependencies.gradle`). Every build without it, the GitHub APKs (step 4), F-Droid and debug builds, compiles `android/app/src/foss/` instead and contains no Google Play code. Same `applicationId` either way. Check both before uploading:
+   ```bash
+   # Play bundle: must list com/google/android/play classes
+   unzip -p build/app/outputs/bundle/release/app-release.aab 'base/dex/*.dex' | strings | grep -c 'Lcom/google/android/play/'
+   # GitHub APK: must print 0
+   unzip -p build/app/outputs/flutter-apk/app-release.apk '*.dex' | strings | grep -c 'Lcom/google/android/play/'
+   ```
+   Never pass `kickfilePlay=true` to `flutter build apk`.
 6. **Archive** the files in `~/Desktop/PersonalProjects/builds/kickfile/X.Y.Z/` with `builds/archive-build.sh` (maintainer machine only; never committed).
 7. **Publish** the draft release. The site redeploys by itself when `site/` changes on `main`.
-8. **F-Droid** (first time): copy `fdroid/io.github.ukpratik.kickfile.yml` into a merge request on [fdroiddata](https://gitlab.com/fdroid/fdroiddata), with `commit:` set to the tag's commit hash. Later releases are picked up automatically from the tags (`UpdateCheckMode: Tags`).
+8. **F-Droid** (first time): copy `fdroid/io.github.ukpratik.kickfile.yml` into a merge request on [fdroiddata](https://gitlab.com/fdroid/fdroiddata), with `commit:` set to the tag's commit hash. Later releases are picked up automatically from the tags (`UpdateCheckMode: Tags`). The recipe removes `app/android/app/src/play` (`rm:`), so F-Droid's scanner never sees the Play-only Gradle file.

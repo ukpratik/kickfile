@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'package:flutter/foundation.dart';
 
+import '../core/review_prompt_policy.dart';
 import 'json_store.dart';
 
 enum ThemeChoice { system, light, dark }
@@ -17,6 +18,7 @@ class Settings {
     this.revealAutomatically = false,
     this.onboarded = false,
     this.promptsShown = const {},
+    this.review = const ReviewState(),
   });
 
   final String deviceName;
@@ -33,6 +35,9 @@ class Settings {
   /// One-time prompts already shown, e.g. `notifications`, `linux_close`.
   final Set<String> promptsShown;
 
+  /// Google Play rating prompt bookkeeping (Play builds only use it).
+  final ReviewState review;
+
   Settings copyWith({
     String? deviceName,
     bool? visible,
@@ -44,6 +49,7 @@ class Settings {
     bool? revealAutomatically,
     bool? onboarded,
     Set<String>? promptsShown,
+    ReviewState? review,
   }) => Settings(
     deviceName: deviceName ?? this.deviceName,
     visible: visible ?? this.visible,
@@ -54,6 +60,7 @@ class Settings {
     revealAutomatically: revealAutomatically ?? this.revealAutomatically,
     onboarded: onboarded ?? this.onboarded,
     promptsShown: promptsShown ?? this.promptsShown,
+    review: review ?? this.review,
   );
 
   Map<String, Object?> toJson() => {
@@ -66,6 +73,7 @@ class Settings {
     'revealAutomatically': revealAutomatically,
     'onboarded': onboarded,
     'promptsShown': promptsShown.toList(),
+    'review': review.toJson(),
   };
 
   static Settings fromJson(Map<String, Object?> j, Settings defaults) => Settings(
@@ -78,6 +86,7 @@ class Settings {
     revealAutomatically: j['revealAutomatically'] is bool ? j['revealAutomatically']! as bool : false,
     onboarded: j['onboarded'] is bool ? j['onboarded']! as bool : false,
     promptsShown: j['promptsShown'] is List ? (j['promptsShown']! as List).whereType<String>().toSet() : const {},
+    review: ReviewState.fromJson(j['review']),
   );
 }
 

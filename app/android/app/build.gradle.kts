@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Google Play build: -PkickfilePlay=true (flutter build appbundle --android-project-arg=kickfilePlay=true).
+// It signs with the upload key and adds Play's in-app review (src/play). Every other build
+// (GitHub APKs, F-Droid, debug) compiles src/foss and contains no Google Play code.
+// Same applicationId either way.
+
 android {
     namespace = "io.github.ukpratik.kickfile"
     compileSdk { version = release(37) { minorApiLevel = 0 } } // permission_handler needs 37+
@@ -50,6 +55,12 @@ android {
         }
     }
 
+    sourceSets {
+        getByName("main") {
+            java.srcDir(if (providers.gradleProperty("kickfilePlay").orNull == "true") "src/play/kotlin" else "src/foss/kotlin")
+        }
+    }
+
     // No Google-signed dependency metadata blob in the APK (F-Droid rejects it).
     dependenciesInfo {
         includeInApk = false
@@ -72,3 +83,5 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.core:core-ktx:1.13.1")
 }
+
+if (providers.gradleProperty("kickfilePlay").orNull == "true") apply(from = "src/play/dependencies.gradle")

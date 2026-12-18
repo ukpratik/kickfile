@@ -12,6 +12,7 @@ import '../core/protocol.dart';
 import '../core/qr.dart';
 import '../storage/settings.dart';
 import '../transfer/receiver.dart';
+import '../transfer/sender.dart';
 import 'controller.dart';
 import 'format.dart';
 import 'scope.dart';
@@ -34,6 +35,7 @@ class KickApp extends StatefulWidget {
 class _KickAppState extends State<KickApp> implements ShellActions {
   late final UiController ui = UiController(widget.services);
   StreamSubscription<IncomingSession>? _completedSub;
+  StreamSubscription<SendJob>? _jobSub;
   AndroidHooks? _android;
   Timer? _trayTimer;
 
@@ -44,6 +46,10 @@ class _KickAppState extends State<KickApp> implements ShellActions {
     super.initState();
     s.node.receiver.onRequest = _onRequest;
     _completedSub = s.node.receiver.completed.listen(_onCompleted);
+    // Play rating prompt after a fully successful send or receive (a batch counts once).
+    _jobSub = s.node.transfers.jobChanges.listen((j) {
+      if (j.state == SendState.done) unawaited(s.review.onTransferSucceeded());
+    });
     s.notifier.onTap = (_) => unawaited(ui.shell?.showWindow());
     if (Platform.isAndroid) {
       _android = AndroidHooks(
@@ -79,6 +85,7 @@ class _KickAppState extends State<KickApp> implements ShellActions {
   @override
   void dispose() {
     _completedSub?.cancel();
+    _jobSub?.cancel();
     _trayTimer?.cancel();
     _android?.dispose();
     super.dispose();
@@ -113,6 +120,7 @@ class _KickAppState extends State<KickApp> implements ShellActions {
 
   Future<void> _onCompleted(IncomingSession session) async {
     if (session.state != SessionState.done && session.state != SessionState.partial) return;
+    if (session.state == SessionState.done) unawaited(s.review.onTransferSucceeded());
     final files = session.files.where((f) => f.done).toList();
     if (isDesktop && s.node.settings.value.revealAutomatically && files.isNotEmpty) {
       unawaited(s.os.reveal(files.first.location!));

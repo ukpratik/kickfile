@@ -24,6 +24,7 @@ import '../widgets/transfer_cards.dart';
 import 'add_device.dart';
 import 'connection_help.dart';
 import 'device_actions.dart';
+import 'get_app_sheet.dart';
 import 'history.dart';
 import 'qr_screen.dart';
 import 'settings.dart';
@@ -178,6 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
               PopupMenuItem(value: 'settings', child: Text('Settings')),
               PopupMenuItem(value: 'history', child: Text('History')),
               PopupMenuItem(value: 'add', child: Text('Add a device')),
+              PopupMenuItem(value: 'getapp', child: Text('Get kickFile on another device')),
               PopupMenuItem(value: 'help', child: Text('Connection help')),
             ],
           ),
@@ -199,6 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'settings' => _push(const SettingsScreen()),
     'history' => _push(const HistoryScreen()),
     'add' => _push(const AddDeviceScreen()),
+    'getapp' => showGetAppSheet(context),
     _ => _push(const ConnectionHelpScreen()),
   };
 
@@ -284,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: const Icon(LucideIcons.qrCode, size: 18),
                     label: const Text('Connect with a QR code'),
                   ),
-                  TextButton(onPressed: () => _push(const AddDeviceScreen()), child: const Text('Get kickFile on the other device')),
+                  TextButton(onPressed: () => showGetAppSheet(context), child: const Text('Get kickFile on the other device')),
                 ],
               ),
             for (final (peer, live) in devices)

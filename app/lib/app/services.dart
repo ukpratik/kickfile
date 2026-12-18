@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -17,6 +18,7 @@ import 'android_bridge.dart';
 import 'discovery.dart';
 import 'notifier.dart';
 import 'os_actions.dart';
+import 'play_review.dart';
 
 DevicePlatform get currentPlatform {
   if (Platform.isAndroid) return DevicePlatform.android;
@@ -37,6 +39,12 @@ class AppServices {
   final FileAccess files;
   final String defaultSaveDir;
   final os = const OsActions();
+
+  /// Google Play rating prompt; a no-op outside the Play build.
+  late final review = ReviewPrompter(
+    settings: node.settings,
+    canShowNow: () => WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed && !transferring,
+  );
 
   /// Set by tests and by `KF_PROFILE` to run two copies on one computer.
   static String? profile = Platform.environment['KF_PROFILE'];
