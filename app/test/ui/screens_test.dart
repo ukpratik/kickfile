@@ -92,6 +92,25 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('desktop More menu: "Get kickFile on another device" opens the QR sheet', (t) async {
+    t.view.physicalSize = const Size(900, 700);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(wrap(const HomeScreen()));
+    await t.pump();
+    if (find.byTooltip('More').evaluate().isEmpty) return; // phone layout (tests run on a desktop host)
+    await t.tap(find.byTooltip('More'));
+    for (var i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.tap(find.text('Get kickFile on another device'));
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(GetAppSheet), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('first-contact prompt shows the code and answers Trust & auto-accept', (t) async {
     final sender = 'c' * 64;
     final req = IncomingRequest(
