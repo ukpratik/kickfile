@@ -16,7 +16,7 @@ class ReviewChannel(@Suppress("UNUSED_PARAMETER") activity: Activity, messenger:
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "isAvailable" -> result.success(false)
-            "requestReview" -> result.success(false)
+            "prepareReview", "launchReview" -> result.success(false)
             else -> result.notImplemented()
         }
     }

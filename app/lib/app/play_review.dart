@@ -38,13 +38,21 @@ class PlayReview {
     }
   }
 
-  /// Asks Play to show its rating dialog. Play may show nothing; we never learn either way.
-  Future<void> requestReview() async {
-    if (!await isAvailable()) return;
+  /// Step 1: asks Play for a review flow (an IPC to the Play Store; it can take a while).
+  /// True when Play is ready to show its dialog.
+  Future<bool> prepareReview() => _call('prepareReview');
+
+  /// Step 2: shows Play's rating dialog, prepared by [prepareReview]. The native side also refuses
+  /// unless kickFile is in front. Play may show nothing; we never learn either way.
+  Future<bool> launchReview() => _call('launchReview');
+
+  Future<bool> _call(String method) async {
+    if (!await isAvailable()) return false;
     try {
-      await _ch.invokeMethod<bool>('requestReview');
+      return await _ch.invokeMethod<bool>(method) ?? false;
     } catch (e) {
-      log.info('review', 'request failed ${e.runtimeType}');
+      log.info('review', '$method failed ${e.runtimeType}');
+      return false;
     }
   }
 }
@@ -99,9 +107,16 @@ class ReviewPrompter {
       // Not while another transfer runs, a system dialog is up, or the app is in the background.
       if (!_canShowNow()) return;
       if (!policy.shouldAsk(settings.value.review, askedThisSession: _askedThisSession)) return;
-      _askedThisSession = true;
+      _askedThisSession = true; // one try per session, even when Play isn't ready
+      if (!await review.prepareReview()) return;
+      // Play answered asynchronously: the user may have left kickFile or started a transfer meanwhile.
+      // Then don't show it (it would land over another app or a transfer) and try on a later success.
+      if (!_canShowNow()) {
+        _askedThisSession = false;
+        return;
+      }
       await _save(policy.recordAsk(settings.value.review));
-      await review.requestReview();
+      await review.launchReview();
     } catch (e) {
       log.info('review', 'skipped ${e.runtimeType}');
     }

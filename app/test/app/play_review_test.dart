@@ -9,15 +9,30 @@ import 'package:kickfile/storage/json_store.dart';
 import 'package:kickfile/storage/settings.dart';
 
 class FakeReview extends PlayReview {
-  FakeReview({this.available = true}) : super(isAndroid: true);
+  FakeReview({this.available = true, this.ready = true}) : super(isAndroid: true);
   final bool available;
-  int requests = 0;
+  final bool ready;
+  int prepares = 0;
+  int requests = 0; // dialogs launched
+
+  /// Runs while Play prepares, e.g. the user leaves kickFile before Play answers.
+  void Function()? whilePreparing;
 
   @override
   Future<bool> isAvailable() async => available;
 
   @override
-  Future<void> requestReview() async => requests++;
+  Future<bool> prepareReview() async {
+    prepares++;
+    whilePreparing?.call();
+    return ready;
+  }
+
+  @override
+  Future<bool> launchReview() async {
+    requests++;
+    return true;
+  }
 }
 
 void main() {
@@ -32,14 +47,15 @@ void main() {
       messenger.setMockMethodCallHandler(channel, (_) async => calls++ >= 0);
       final r = PlayReview(isAndroid: false);
       expect(await r.isAvailable(), isFalse);
-      await r.requestReview();
+      expect(await r.prepareReview(), isFalse);
+      expect(await r.launchReview(), isFalse);
       expect(calls, 0);
     });
 
     test('no-op when the channel is missing (no handler registered)', () async {
       final r = PlayReview(isAndroid: true);
       expect(await r.isAvailable(), isFalse);
-      await r.requestReview(); // no throw
+      expect(await r.prepareReview(), isFalse); // no throw
     });
 
     test('GitHub/F-Droid build: the foss handler answers false, so no request', () async {
@@ -50,21 +66,23 @@ void main() {
       });
       final r = PlayReview(isAndroid: true);
       expect(await r.isAvailable(), isFalse);
-      await r.requestReview();
+      await r.prepareReview();
+      await r.launchReview();
       expect(calls, ['isAvailable']);
     });
 
-    test('Play build: requests the review; errors stay silent', () async {
+    test('Play build: prepares, then launches; errors stay silent', () async {
       final calls = <String>[];
       messenger.setMockMethodCallHandler(channel, (c) async {
         calls.add(c.method);
-        if (c.method == 'requestReview') throw PlatformException(code: 'x');
+        if (c.method == 'launchReview') throw PlatformException(code: 'x');
         return true;
       });
       final r = PlayReview(isAndroid: true);
       expect(await r.isAvailable(), isTrue);
-      await r.requestReview();
-      expect(calls, ['isAvailable', 'requestReview']);
+      expect(await r.prepareReview(), isTrue);
+      expect(await r.launchReview(), isFalse);
+      expect(calls, ['isAvailable', 'prepareReview', 'launchReview']);
     });
   });
 
@@ -144,6 +162,32 @@ void main() {
       canShow = true;
       await p.onTransferSucceeded();
       expect(r.requests, 1);
+    });
+
+    test('left kickFile or started a transfer while Play prepared: no dialog, nothing recorded, asks later', () async {
+      final r = FakeReview()..whilePreparing = () => canShow = false;
+      final p = prompter(r);
+      await p.onTransferSucceeded();
+      expect(r.prepares, 1);
+      expect(r.requests, 0);
+      expect(settings.value.review.reviewAskCount, 0);
+      expect(settings.value.review.lastReviewAskEpochDay, isNull);
+      expect(p.askedThisSession, isFalse);
+      r.whilePreparing = null;
+      canShow = true;
+      await p.onTransferSucceeded();
+      expect(r.requests, 1);
+      expect(settings.value.review.reviewAskCount, 1);
+    });
+
+    test('Play not ready: no dialog, nothing recorded, no retry this session', () async {
+      final r = FakeReview(ready: false);
+      final p = prompter(r);
+      await p.onTransferSucceeded();
+      await p.onTransferSucceeded();
+      expect(r.prepares, 1);
+      expect(r.requests, 0);
+      expect(settings.value.review.reviewAskCount, 0);
     });
 
     test('non-Play build: no request and nothing stored', () async {
