@@ -1,2 +1,2 @@
-New: "Get kickFile on your other device" shows a QR code and a link to the download page. Find it on the home screen when no devices are found, or in Connection help.
-Google Play version: after a successful transfer, Play may ask you to rate kickFile, at most once a day.
+• New "Get kickFile on another device": a QR code and link to the download page. Find it on the home screen when no devices are found, or in Connection help.
+• "Add a device" now links to Google Play and winget.

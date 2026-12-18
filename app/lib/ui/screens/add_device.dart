@@ -14,6 +14,7 @@ import 'qr_screen.dart';
 /// Download page (site/index.html): detects the visitor's OS and offers the right file. No tracking.
 const kDownloadUrl = 'https://ukpratik.github.io/kickfile';
 const kReleasesUrl = 'https://github.com/ukpratik/kickfile/releases/latest';
+const kPlayUrl = 'https://play.google.com/store/apps/details?id=io.github.ukpratik.kickfile&utm_source=app&utm_medium=add_device';
 
 /// One way to install kickFile. [url] null means "Coming soon".
 class InstallChannel {
@@ -36,11 +37,11 @@ class InstallPlatform {
 
 /// Static on purpose: when a store listing goes live, give its channel a url (D-10, §8a).
 const kInstallChannels = [
-  InstallPlatform(DevicePlatform.android, 'Android phone', 'Android 8.0+ · APK', LucideIcons.smartphone, [
+  InstallPlatform(DevicePlatform.android, 'Android phone', 'Android 8.0+ · Google Play or APK', LucideIcons.smartphone, [
+    InstallChannel('Google Play', 'Play Store', url: kPlayUrl),
     InstallChannel('APK file', 'From GitHub Releases', url: kReleasesUrl),
     InstallChannel('F-Droid', 'Free and open-source app store'),
     InstallChannel('IzzyOnDroid', 'F-Droid compatible repository'),
-    InstallChannel('Google Play', 'Play Store'),
   ], note: 'Needs Android 8.0 or later.'),
   InstallPlatform(
     DevicePlatform.macos,
@@ -54,7 +55,7 @@ const kInstallChannels = [
   InstallPlatform(DevicePlatform.windows, 'Windows PC', 'Windows 10/11 · Installer', LucideIcons.monitor, [
     InstallChannel('Installer or zip', 'From GitHub Releases', url: kReleasesUrl),
     InstallChannel('Scoop', 'scoop install ukpratik/kickfile', url: 'https://github.com/ukpratik/scoop-bucket'),
-    InstallChannel('winget', 'winget install kickFile'),
+    InstallChannel('winget', 'winget install ukpratik.kickFile', url: 'https://github.com/microsoft/winget-pkgs/tree/master/manifests/u/ukpratik/kickFile'),
     InstallChannel('Microsoft Store', 'Store app'),
   ], note: 'Needs Windows 10 or 11, 64-bit.'),
   InstallPlatform(DevicePlatform.linux, 'Linux PC', 'x64 · tar.gz', LucideIcons.monitor, [

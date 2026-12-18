@@ -1,1 +1,1 @@
-kickFile: Wi-Fi File Transfer
+kickFile: Share Across Devices
